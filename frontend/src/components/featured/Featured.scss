@@ -1,0 +1,82 @@
+.featured {
+    height: 600px;
+    display: flex;
+    justify-content :center;
+    background-image: url('./img/rel.jpg');
+    background-size: cover;
+    
+    background-repeat: no-repeat;
+    background-position: center;
+    color: white;
+    
+    
+  
+    .container {
+      width: 1800px;
+      padding:40px;
+      display: flex;
+      align-items: center;
+      background-size: cover;
+      background-color: rgba(0, 0, 0, 0.3);
+  
+      .left {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+  
+        h1 {
+          font-size: 50px;
+          color: white;
+  
+          span {
+            font-style: italic;
+            font-weight: 300;
+          }
+        }
+  
+        .search {
+          background-color: white;
+          border-radius: 5px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          overflow: hidden;
+  
+          .searchInput {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            img {
+              width: 20px;
+              height: 20px;
+              margin: 10px;
+            }
+  
+            input {
+              border: none;
+              outline: none;
+  
+              &::placeholder {
+                color: gray;
+              }
+            }
+          }
+  
+          button {
+            width: 120px;
+            height: 50px;
+            border: none;
+            background-color: #bb76af;
+            color: white;
+            align-self: flex-end;
+            cursor: pointer;
+          }
+        }
+  
+      
+      }
+  
+      
+    }
+  }
+  

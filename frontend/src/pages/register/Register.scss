@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Apply the styles to the register class */
+.register {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('./img/san.jpg'); /* Replace 'path/to/your/image.jpg' with the actual path to your image */
+  background-size: cover; /* Adjust the background size as needed */
+  background-repeat: no-repeat; /* Prevent background from repeating */
+  background-position: center;
+  min-height: 100vh; /* Ensure it covers the full viewport height */
+  color: #fff; /* Set all text color to white */
+}
+
+/* Styles for the form inside the register class */
+.register form {
+  width: 1000px;
+  padding: 50px 50px; /* Increase padding to add more space inside the form */
+  display: flex;
+  gap: 100px;
+  border: 2px solid rgba(255, 255, 255, 0.5); /* Adjusted border color */
+  border-radius: 20px; /* Add border radius for rounded corners */
+  background-color: rgba(0, 0, 0, 0.7); /* Optional: Add semi-transparent background for better readability */
+}
+
+/* Styles for the headings */
+.register form h1 {
+  color: #fff; /* Ensure heading text is white */
+  margin-bottom: 20px;
+}
+
+/* Styles for the left and right sections of the form */
+.register .left,
+.register .right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+/* Styles for the labels */
+.register label {
+  color: #fff; /* Ensure label text is white */
+  font-size: 18px;
+}
+
+/* Styles for the input and textarea fields */
+.register input,
+.register textarea {
+  padding: 20px;
+  border: 1px solid rgb(216, 214, 214);
+  border-radius: 20px;
+  background-color: transparent; /* Add semi-transparent background */
+  color: #fff; /* Ensure input text is white */
+}
+
+/* Styles for the input and textarea placeholders */
+.register input::placeholder,
+.register textarea::placeholder {
+  color: #fff; /* Ensure placeholder text is white */
+}
+
+/* Styles for the submit button */
+.register button {
+  border: none;
+  text-align: center;
+  padding: 20px;
+  color: white;
+  font-weight: 500;
+  font-size: 18px;
+  background-color: #4e1528;
+  cursor: pointer;
+}
+
+/* Styles for the button on hover */
+.register button:hover {
+  background-color: #721a3e; /* Change color on hover */
+}
+
+/* Styles for the toggle switch */
+.register .toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Styles for the switch container */
+.register .switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+/* Hide default HTML checkbox */
+.register .switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Styles for the slider */
+.register .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 24px;
+}
+
+/* Styles for the slider before element */
+.register .slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+/* Styles for checked input */
+.register input:checked + .slider {
+  background-color: #4e1528;
+}
+
+/* Styles for focused input */
+.register input:focus + .slider {
+  box-shadow: 0 0 1px #4e1528;
+}
+
+/* Styles for checked input before element */
+.register input:checked + .slider:before {
+  transform: translateX(26px);
+}

@@ -1,65 +1,77 @@
 .orders {
-  .container {
+  .alert {
+    margin-bottom: 16px;
+  }
+
+  &__list {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    gap: 14px;
+  }
+}
 
-    .title {
-      margin-bottom: 20px;
+.order {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px;
+
+  &__media img {
+    width: 120px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--sand);
+  }
+
+  &__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+
+    .muted {
+      font-size: 0.85rem;
+    }
+  }
+
+  &__title {
+    font-weight: 600;
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  &__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    padding-right: 8px;
+
+    strong {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+  }
+
+  @media (max-width: 600px) {
+    flex-wrap: wrap;
+
+    &__media img {
+      width: 96px;
+      height: 72px;
     }
 
-    .orders-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      width: 100%;
-      padding: 20px;
-    }
-
-    .order-card {
-      background-color: #fff;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-      display: flex;
-      flex-direction: column;
+    &__side {
+      flex-direction: row;
       align-items: center;
-      text-align: center;
-
-      .order-image {
-        width: 100%;
-        height: 150px;
-        object-fit: cover;
-      }
-
-      .order-info {
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-
-        h2 {
-          font-size: 1.2em;
-          margin: 10px 0;
-        }
-
-        p {
-          font-size: 1em;
-          margin: 5px 0;
-        }
-
-        .message-icon {
-          width: 24px;
-          height: 24px;
-          cursor: pointer;
-          margin-top: 10px;
-
-          &:hover {
-            opacity: 0.8;
-          }
-        }
-      }
+      justify-content: space-between;
+      width: 100%;
+      padding: 0;
     }
   }
 }

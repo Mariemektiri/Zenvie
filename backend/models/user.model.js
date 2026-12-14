@@ -4,13 +4,16 @@ const { Schema } = mongoose;
 const userSchema = new Schema({
   username: {
     type: String,
-    required: true,
+    required: [true, "Username is required"],
     unique: true,
+    trim: true,
   },
   email: {
     type: String,
-    required: true,
+    required: [true, "Email is required"],
     unique: true,
+    trim: true,
+    lowercase: true,
   },
   password: {
     type: String,
@@ -22,7 +25,7 @@ const userSchema = new Schema({
   },
   country: {
     type: String,
-    required: true,
+    required: [true, "Country is required"],
   },
   phone: {
     type: String,

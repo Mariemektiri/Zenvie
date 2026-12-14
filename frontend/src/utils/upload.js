@@ -1,18 +1,12 @@
-import axios from "axios";
+import newRequest from "./newRequest";
 
+// Sends one file to the backend (stored in backend/uploads) and returns
+// its URL, e.g. "/uploads/1718-ab12.jpg". Throws if the upload fails.
 const upload = async (file) => {
   const data = new FormData();
   data.append("file", file);
-  data.append("upload_preset", "SkillSprint");
-
-  try {
-    const res = await axios.post("https://api.cloudinary.com/v1_1/dstrnxcp8/image/upload", data);
-
-    const { url } = res.data;
-    return url;
-  } catch (err) {
-    console.log(err);
-  }
+  const res = await newRequest.post("/upload", data);
+  return res.data.url;
 };
 
 export default upload;

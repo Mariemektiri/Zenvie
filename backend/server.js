@@ -1,38 +1,38 @@
 import express from "express";
+import http from "http";
 import mongoose from "mongoose";
-import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+import { PORT, MONGO_URL, corsOrigin } from "./config.js";
+import authRoute from "./routes/auth.route.js";
 import userRoute from "./routes/user.route.js";
 import gigRoute from "./routes/gig.route.js";
 import orderRoute from "./routes/order.route.js";
 import conversationRoute from "./routes/conversation.route.js";
 import messageRoute from "./routes/message.route.js";
 import reviewRoute from "./routes/review.route.js";
-import authRoute from "./routes/auth.route.js";
-import categoryroute from "./routes/category.route.js";
-import cookieParser from "cookie-parser";
-import cors from "cors";
-import http from "http"; // Import http module
-
-// Import socket.io
-import { Server } from "socket.io";
+import categoryRoute from "./routes/category.route.js";
+import uploadRoute, { UPLOAD_DIR } from "./routes/upload.route.js";
+import { initSocket } from "./socket.js";
+import { seedCategories } from "./utils/seed.js";
+import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
-dotenv.config();
 
-const connect = async () => {
-    try {
-        await mongoose.connect(process.env.MONGO);
-        console.log("connected to mongodb!");
-    } catch (error) {
-        //console.log(error);
-    }
-}
-
-app.use(cors({ origin: "http://localhost:5173", credentials: true }));
-app.use(express.json());
+app.use(cors({ origin: corsOrigin, credentials: true }));
+app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 
+// Uploaded files (gig images, avatars, certificates) are stored on disk.
+app.use(
+  "/uploads",
+  express.static(UPLOAD_DIR, {
+    maxAge: "7d",
+    setHeaders: (res) => res.setHeader("X-Content-Type-Options", "nosniff"),
+  })
+);
 
+app.get("/api/health", (req, res) => res.json({ ok: true }));
 app.use("/api/auth", authRoute);
 app.use("/api/users", userRoute);
 app.use("/api/gigs", gigRoute);
@@ -40,39 +40,31 @@ app.use("/api/orders", orderRoute);
 app.use("/api/conversations", conversationRoute);
 app.use("/api/messages", messageRoute);
 app.use("/api/reviews", reviewRoute);
-app.use("/api/categories", categoryroute);
+app.use("/api/categories", categoryRoute);
+app.use("/api/upload", uploadRoute);
 
-app.use((err, req, res, next) => {
-    const errorStatus = err.status || 500
-    const errorMessage = err.message || "something went wrong!!"
+app.use("/api", (req, res) => res.status(404).json({ message: "Route not found" }));
+app.use(errorHandler);
 
-    return res.status(errorStatus).send(errorMessage);
-})
-
-// Create HTTP server
 const server = http.createServer(app);
+initSocket(server);
 
-// Initialize socket.io with the HTTP server
-const io = new Server(server);
+const start = async () => {
+  try {
+    await mongoose.connect(MONGO_URL);
+    console.log(`Connected to MongoDB (${MONGO_URL})`);
+  } catch (err) {
+    console.error(`Could not connect to MongoDB at ${MONGO_URL}.`);
+    console.error("Make sure MongoDB is running, or set MONGO in backend/.env.");
+    console.error(err.message);
+    process.exit(1);
+  }
 
-io.on('connection', (socket) => {
-    console.log('a user connected');
+  await seedCategories();
 
-    socket.on('join-room', (roomId, userId) => {
-        socket.join(roomId);
-        socket.to(roomId).emit('user-connected', userId);
+  server.listen(PORT, () => {
+    console.log(`ZenVie API running on http://localhost:${PORT}`);
+  });
+};
 
-        socket.on('disconnect', () => {
-            socket.to(roomId).emit('user-disconnected', userId);
-        });
-    });
-
-    socket.on('send-message', (roomId, message) => {
-        socket.to(roomId).emit('receive-message', message);
-    });
-});
-
-server.listen(8000, () => {
-    connect();
-    console.log("baCKEND SERVER IS RUNNING!")
-});
+start();

@@ -1,0 +1,255 @@
+.dash {
+  &__actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+
+    @media (max-width: 1100px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+    gap: 24px;
+    align-items: start;
+
+    @media (max-width: 960px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__side {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__panel {
+    padding: 22px 24px;
+    min-width: 0;
+
+    @media (max-width: 560px) {
+      padding: 18px 16px;
+    }
+
+    .status {
+      padding: 32px 12px;
+    }
+  }
+
+  &__panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+
+    h3 {
+      font-size: 1.2rem;
+    }
+
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+
+      svg {
+        font-size: 0.7rem;
+      }
+    }
+  }
+
+  &__table {
+    @media (max-width: 560px) {
+      th:nth-child(3),
+      td:nth-child(3) {
+        display: none;
+      }
+    }
+
+    th,
+    td {
+      padding: 12px 10px;
+    }
+
+    th:first-child,
+    td:first-child {
+      padding-left: 0;
+    }
+
+    th:last-child,
+    td:last-child {
+      padding-right: 0;
+    }
+  }
+
+  &__person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &__service-link {
+    font-weight: 500;
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  &__amount {
+    text-align: right !important;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  &__empty {
+    color: var(--muted);
+    font-size: 0.92rem;
+    padding: 8px 0;
+  }
+
+  &__messages {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    > div {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.35;
+    }
+
+    p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    time {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+
+    &:hover strong {
+      color: var(--primary);
+    }
+  }
+
+  &__services {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    img {
+      width: 64px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: var(--sand);
+    }
+
+    li > div {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.35;
+
+      .muted {
+        font-size: 0.82rem;
+      }
+    }
+
+    .dash__service-link {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+// Stat tile: label, value (sans, semibold), short note. Values stay in text ink.
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 20px;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.95rem;
+  }
+
+  &__label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  &__value {
+    font-family: var(--font-body);
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  &__note {
+    font-size: 0.8rem;
+    color: var(--subtle);
+  }
+}

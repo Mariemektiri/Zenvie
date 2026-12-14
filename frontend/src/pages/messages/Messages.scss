@@ -1,59 +1,68 @@
-.messages {
-    display: flex;
-    justify-content: center;
-  
-    .container {
-      width: 1400px;
-      padding: 50px 0px;
-  
-      .title {
-        display: flex;
-        justify-content: space-between;
-  
-        button {
-          background-color: #1dbf73;
-          color: white;
-          font-weight: 500;
-          border: none;
-          padding: 10px;
-          cursor: pointer;
-        }
-      }
-  
-      table {
-        width: 100%;
-  
-        tr {
-          height: 100px;
-          th {
-            text-align: left;
-          }
-          td {
-            padding: 10px;
-  
-            &:first-child {
-              font-weight: 500;
-            }
-            
-            &:nth-child(2),
-            &:nth-child(3) {
-              color: gray;
-            }
-          }
-  
-          button {
-            background-color: #1dbf73;
-            color: white;
-            padding: 10px;
-            border: none;
-            cursor: pointer;
-          }
-  
-          &.active {
-            background-color: #1dbf730f;
-          }
-        }
-      }
+.messages-page {
+  max-width: 880px;
+}
+
+.conversations {
+  overflow: hidden;
+}
+
+.conversation {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.15s;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: var(--bg);
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+
+    p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
-  
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2px;
+
+    time {
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  &.is-unread {
+    background: #fdf9f5;
+
+    p {
+      color: var(--ink);
+      font-weight: 500;
+    }
+  }
+}

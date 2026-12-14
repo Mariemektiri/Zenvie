@@ -1,41 +1,86 @@
 .reviews {
-    margin-top: 50px;
-  
-    .add {
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-  
-      .addForm {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-  
-        input {
-          padding: 20px;
-        }
-  
-        select {
-          width: 200px;
-          padding: 20px;
-          align-self: flex-end;
-        }
-        button {
-          align-self: flex-end;
-          width: 100px;
-          border: none;
-          padding: 10px;
-          color: white;
-          background-color: #1dbf73;
-          cursor: pointer;
-        }
-      }
-    }
-  
-    hr {
-      height: 0;
-      border: 0.5px solid lightgray;
-      margin: 50px 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    margin-top: 8px;
+
+    .btn {
+      align-self: flex-start;
     }
   }
+
+  &__hint {
+    font-size: 0.92rem;
+  }
+
+  .status {
+    padding: 32px 16px;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+  }
+}
+
+.review {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      line-height: 1.35;
+    }
+
+    .muted {
+      font-size: 0.82rem;
+    }
+  }
+
+  p {
+    color: #3a4642;
+  }
+}
+
+.star-picker {
+  display: flex;
+  gap: 4px;
+
+  button {
+    border: none;
+    background: none;
+    font-size: 1.5rem;
+    color: #d9d3c7;
+    cursor: pointer;
+    padding: 2px;
+    transition: transform 0.15s, color 0.15s;
+
+    &.on {
+      color: var(--star);
+    }
+
+    &:hover {
+      transform: scale(1.15);
+    }
+  }
+}

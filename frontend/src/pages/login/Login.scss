@@ -1,114 +1,79 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
-* {
-  margin:0;
-    padding:0;
-    box-sizing: border-box;
-}
-
-.wrapper{
-  position:relative;
-  width: 100%;
-  height: 450px;
-  background-image: url('./img/san.jpg');
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  border-radius: 10px;
-  color:#fff;
-  font-family: "Poppins",sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+// Shared by the Login and Register pages.
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   min-height: 100vh;
-  
-}
-.text-container {
-  position: absolute;
-  background-color: rgba(94, 90, 90, 0.5); /* Semi-transparent black background */
-  padding: 40px; /* Adjust padding as needed */
-  border-radius: 30px;
-  
-}
 
-.wrapper .form-box {
-      width: 500px;
-      padding: 40px;
-      border:2px solid rgba(255,255,255,.1);
-      border-radius: 20px;
-      background-color: rgba(0, 0, 0, 0.7);
-      
-}
-      form h1 {
-        font-size: 36px;
-        text-align: center;
-        color:white;
-        margin-bottom: 20px;
-      }
-  
-      
-  
-      form .input-box{
-        
-        position:relative;
-       
-        width: 100%;
-        height: 50px;
-        margin: 30px 0;
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
 
-      }
-      .input-box input{
-        width: 100%;
-        height: 100%;
-        background: transparent;
-        border: none;
-        outline: none;
-        border:2px solid rgba(255,255,255,.1);
-        border-radius: 40px;
-        font-size: 16px;
-        color:#fff;
-        padding:20px 45px 20px 20px;
-      }
-      .input-box input::placeholder{
-        color:#fff;
-      }
-      .input-box .icon{
-        position:absolute;
-        right: 20px;
-        top:50%;
-        translate:0 -50%;
-        font-size: 16px;
-      }
-  
-      form button {
-        width:100%;
-        height:45px;
-        background: #4e1528;
-        border: none;
-        outline: none;
-        border-radius: 40px;
-        box-shadow: 0 0 10px rgba(0,0,0,.1);
-        cursor: pointer;
-        font-size: 16px;
-        color:white;
-        font-weight: 700;
-      }
-  
-      button:hover{
-        background-color: white;
-        color:#4e1528
-      }
-      p{
-       padding:20px;
-      }
-      .register-link {
-        color: #fff; /* Couleur du texte */
-        text-decoration: underline; /* Soulignement du lien */
-        cursor: pointer; /* Curseur de type pointeur */
-      }
-      
-      .register-link:hover {
-        color: rgb(131, 16, 64); /* Couleur du texte au survol */
-      }
-      
-    
-  
+  &__visual {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 64px;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 38, 33, 0.15) 30%, rgba(20, 38, 33, 0.8) 100%);
+    }
+
+    blockquote {
+      position: relative;
+      max-width: 460px;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      line-height: 1.35;
+    }
+
+    cite {
+      display: block;
+      margin-top: 14px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-style: normal;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 900px) {
+      display: none;
+    }
+  }
+
+  &__panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--nav-height) + 40px) 24px 64px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 420px;
+
+    h1 {
+      font-size: 2.2rem;
+    }
+  }
+
+  &__lead {
+    color: var(--muted);
+    margin-top: -10px;
+    margin-bottom: 8px;
+  }
+
+  &__switch {
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+}

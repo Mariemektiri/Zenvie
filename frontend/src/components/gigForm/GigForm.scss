@@ -1,0 +1,80 @@
+.gig-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  gap: 24px;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__main,
+  &__side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__side {
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+
+    @media (max-width: 900px) {
+      position: static;
+    }
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px;
+
+    h3 {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__feature-input {
+    display: flex;
+    gap: 8px;
+
+    .icon-btn {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+  }
+
+  .chips {
+    margin-top: 6px;
+  }
+
+  .chip {
+    cursor: default;
+    padding: 6px 8px 6px 14px;
+
+    &:hover {
+      border-color: var(--line);
+      color: var(--muted);
+    }
+  }
+
+  &__chip-remove {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 50%;
+    background: var(--sand);
+    color: var(--muted);
+    font-size: 0.65rem;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+  }
+}

@@ -1,106 +1,116 @@
-import React from "react";
-import { Link, useNavigate } from "react-router-dom";
-import "./MyGigs.scss";
-import getCurrentUser from "../../utils/getCurrentUser";
+import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { FaEdit, FaPlus, FaSeedling, FaTrash } from "react-icons/fa";
 import newRequest from "../../utils/newRequest";
+import { useCurrentUser } from "../../utils/auth";
+import { getErrorMessage } from "../../utils/errors";
+import { mediaUrl } from "../../utils/media";
+import { formatPrice, getRating } from "../../utils/format";
+import Stars from "../../components/stars/Stars";
+import { Alert, EmptyState, ErrorState, Loader } from "../../components/status/Status";
+import "./MyGigs.scss";
 
 function MyGigs() {
-  const currentUser = getCurrentUser();
-  const navigate = useNavigate();
-
+  const user = useCurrentUser();
   const queryClient = useQueryClient();
 
-  const { isLoading, error, data } = useQuery({
-    queryKey: ["myGigs"],
-    queryFn: () => {
-      return newRequest.get(`gigs?userId=${currentUser._id}`);
-    },
+  const { isLoading, error, data = [] } = useQuery({
+    queryKey: ["myGigs", user?._id],
+    queryFn: () =>
+      newRequest.get("/gigs", { params: { userId: user._id, sort: "createdAt" } }).then((res) => res.data),
+    enabled: Boolean(user),
   });
 
-  const mutation = useMutation({
-    mutationFn: (id) => {
-      return newRequest.delete(`/gigs/${id}`);
-    },
+  const deletion = useMutation({
+    mutationFn: (id) => newRequest.delete(`/gigs/${id}`),
     onSuccess: () => {
-      queryClient.invalidateQueries(["myGigs"]);
-      console.log("Gig successfully deleted.");
-    },
-    onError: (error) => {
-      console.error("Error deleting gig:", error);
+      queryClient.invalidateQueries({ queryKey: ["myGigs"] });
+      queryClient.invalidateQueries({ queryKey: ["gigs"] });
     },
   });
 
-  const handleDelete = (id) => {
-    mutation.mutate(id);
+  const handleDelete = (gig) => {
+    if (window.confirm(`Delete "${gig.title}"? This cannot be undone.`)) deletion.mutate(gig._id);
   };
 
-  const handleUpdate = (id) => {
-    navigate(`/update/${id}`);
-  };
+  const newButton = (
+    <Link to="/add" className="btn btn-primary">
+      <FaPlus /> New service
+    </Link>
+  );
 
-  // Log the isLoading, error, and data to console
-  console.log("isLoading:", isLoading);
-  console.log("error:", error);
-  console.log("data:", data);
+  let content;
+  if (isLoading) content = <Loader />;
+  else if (error) content = <ErrorState error={error} title="We couldn't load your services" />;
+  else if (data.length === 0) {
+    content = (
+      <EmptyState icon={FaSeedling} title="You have no services yet" action={newButton}>
+        Create your first service so clients can find and book you.
+      </EmptyState>
+    );
+  } else {
+    content = (
+      <div className="card table-wrap">
+        <table className="table my-gigs__table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Price</th>
+              <th>Bookings</th>
+              <th>Rating</th>
+              <th aria-label="Actions" />
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((gig) => (
+              <tr key={gig._id}>
+                <td>
+                  <Link to={`/gig/${gig._id}`} className="my-gigs__service">
+                    <img src={mediaUrl(gig.cover)} alt="" />
+                    <span>{gig.title}</span>
+                  </Link>
+                </td>
+                <td>{formatPrice(gig.price)}</td>
+                <td>{gig.sales}</td>
+                <td>
+                  <Stars value={getRating(gig)} count={gig.starNumber} />
+                </td>
+                <td>
+                  <div className="my-gigs__actions">
+                    <Link to={`/update/${gig._id}`} className="icon-btn" title="Edit" aria-label="Edit">
+                      <FaEdit />
+                    </Link>
+                    <button
+                      type="button"
+                      className="icon-btn danger"
+                      onClick={() => handleDelete(gig)}
+                      disabled={deletion.isPending}
+                      title="Delete"
+                      aria-label="Delete"
+                    >
+                      <FaTrash />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
 
   return (
-    <div className="myGigs">
-      {isLoading ? (
-        "Loading..."
-      ) : error ? (
-        "Error loading gigs."
-      ) : data && data.length > 0 ? (
-        <div className="container">
-          <div className="title">
-            <h1>Gigs</h1>
-            {currentUser.isSeller && (
-              <Link to="/add">
-                <button>Add New Gig</button>
-              </Link>
-            )}
-          </div>
-          <table>
-            <tbody>
-              <tr>
-                <th>Image</th>
-                <th>Title</th>
-                <th>Price</th>
-                <th>Sales</th>
-                <th>Action</th>
-              </tr>
-              {data.map((gig) => (
-                <tr key={gig._id}>
-                  <td>
-                    <img className="image" src={gig.cover} alt="" />
-                  </td>
-                  <td>{gig.title}</td>
-                  <td>{gig.price}</td>
-                  <td>{gig.sales}</td>
-                  <td>
-                    <img
-                      className="delete"
-                      src="./img/delete.png"
-                      alt=""
-                      onClick={() => handleDelete(gig._id)}
-                    />
-                    <img
-                      className="update"
-                      src="./img/refresh.png"
-                      alt=""
-                      onClick={() => handleUpdate(gig._id)}
-                    />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    <div className="page container my-gigs">
+      <header className="page-header">
+        <div>
+          <h1>My services</h1>
+          <p>Manage what you offer on ZenVie.</p>
         </div>
-      ) : (
-        <div className="container">
-          <p>No gigs found.</p>
-        </div>
-      )}
+        {data.length > 0 && newButton}
+      </header>
+      {deletion.error && <Alert>{getErrorMessage(deletion.error)}</Alert>}
+      {content}
     </div>
   );
 }

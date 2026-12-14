@@ -1,65 +1,35 @@
-.myGigs {
+.my-gigs {
+  .alert {
+    margin-bottom: 16px;
+  }
+
+  &__service {
     display: flex;
-    justify-content: center;
-    color: #555;
-  
-    .container {
-      width: 1400px;
-      padding: 50px 0px;
-  
-      .title {
-        display: flex;
-        justify-content: space-between;
-  
-        button {
-          background-color: #4e1528;
-          color: white;
-          font-weight: 500;
-          border: none;
-          padding: 10px;
-          cursor: pointer;
-        }
-      }
-  
-      table {
-        width: 100%;
-  
-        tr {
-          height: 50px;
-          th {
-            text-align: left;
-          }
-          td {
-  
-            sup{
-              font-size: 12px;
-            }
-            
-            .image {
-              width: 50px;
-              height: 25px;
-              object-fit: cover;
-            }
-  
-            .delete {
-              width: 20px;
-              cursor: pointer;
-              margin: 10px;
-              
-            }
-            .update{
-              width: 20px;
-              cursor: pointer;
-              margin: 10px;
-            }
-            
-  
-          }
-          &:nth-child(even) {
-            background-color: #1dbf730f;
-          }
-        }
-      }
+    align-items: center;
+    gap: 14px;
+    font-weight: 500;
+
+    img {
+      width: 64px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+      background: var(--sand);
+    }
+
+    &:hover span {
+      color: var(--primary);
     }
   }
-  
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  &__table {
+    min-width: 640px;
+  }
+}

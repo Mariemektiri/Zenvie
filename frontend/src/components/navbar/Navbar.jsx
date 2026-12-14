@@ -1,105 +1,206 @@
-import React, { useEffect, useState } from "react";
-import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
-import { Link as ScrollLink } from 'react-scroll';
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  FaBars,
+  FaChartLine,
+  FaChevronDown,
+  FaComments,
+  FaLeaf,
+  FaPlus,
+  FaShoppingBag,
+  FaSignOutAlt,
+  FaThList,
+  FaTimes,
+  FaUserTimes,
+} from "react-icons/fa";
 import newRequest from "../../utils/newRequest";
+import { getErrorMessage } from "../../utils/errors";
+import { setCurrentUser, useCurrentUser } from "../../utils/auth";
+import Avatar from "../avatar/Avatar";
 import "./Navbar.scss";
 
 function Navbar() {
-  const [active, setActive] = useState(false);
-  const [open, setOpen] = useState(false);
-
+  const user = useCurrentUser();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
-  const isActive = () => {
-    window.scrollY > 0 ? setActive(true) : setActive(false);
-  };
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const menuRef = useRef(null);
 
   useEffect(() => {
-    window.addEventListener("scroll", isActive);
-    return () => {
-      window.removeEventListener("scroll", isActive);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  // Close menus when the page changes or when clicking elsewhere.
+  useEffect(() => {
+    setMenuOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
 
-  const navigate = useNavigate();
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onClick = (e) => {
+      if (!menuRef.current?.contains(e.target)) setMenuOpen(false);
+    };
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   const handleLogout = async () => {
     try {
       await newRequest.post("/auth/logout");
-      localStorage.setItem("currentUser", null);
+    } catch {
+      /* log out locally even if the server is unreachable */
+    }
+    setCurrentUser(null);
+    queryClient.clear();
+    navigate("/");
+  };
+
+  const handleDeleteAccount = async () => {
+    setMenuOpen(false);
+    const confirmed = window.confirm(
+      "Delete your account? Your services, reviews and conversations will be removed. This cannot be undone."
+    );
+    if (!confirmed) return;
+    try {
+      await newRequest.delete(`/users/${user._id}`);
+      setCurrentUser(null);
+      queryClient.clear();
       navigate("/");
     } catch (err) {
-      console.log(err);
+      window.alert(getErrorMessage(err, "Your account could not be deleted."));
     }
   };
 
-  const handleBecomeASeller = () => {
-    navigate("/become-a-seller");
-  };
+  const transparent =pathname === "/" && !scrolled && !mobileOpen;
 
   return (
-    <div className={active || pathname !== "/" ? "navbar active" : "navbar"}>
-      <div className="container">
-        <div className="logo">
-          <RouterLink className="link" to="/">
-            <span className="text">ZenVie</span>
-          </RouterLink>
-          
-        </div>
-        <div className="links">
-        <ScrollLink to="categories-section" smooth={true} duration={190}><span>Categories</span></ScrollLink>
-          <ScrollLink to="business-section" smooth={true} duration={500}><span>ZenVie Business</span></ScrollLink>
-         
-          
-          <ScrollLink to="test-section" smooth={true} duration={240}><span>Testemonials</span></ScrollLink>
-          {currentUser ? (
-            <div className="user" onClick={() => setOpen(!open)}>
-              <img src={currentUser.img || "/img/noavatar.jpg"} alt="" />
-              <span>{currentUser?.username}</span>
-              {open && (
-                <div className="options">
-                  {currentUser.isSeller && (
-                    <>
-                      <RouterLink className="link" to="/mygigs">
-                        Services
-                      </RouterLink>
-                      <RouterLink className="link" to="/add">
-                        Add New Service
-                      </RouterLink>
-                    </>
-                  )}
-                  <RouterLink className="link" to="/orders">
-                    Orders
-                  </RouterLink>
-                  <RouterLink className="link" to="/messages">
-                    Messages
-                  </RouterLink>
-                  <RouterLink className="link" onClick={handleLogout}>
-                    Logout
-                  </RouterLink>
-                </div>
-              )}
+    <header className={`navbar ${transparent ? "is-transparent" : "is-solid"}`}>
+      <div className="container navbar__inner">
+        <Link to="/" className="navbar__logo" aria-label="ZenVie home">
+          <span className="navbar__logo-mark">
+            <FaLeaf />
+          </span>
+          ZenVie
+        </Link>
+
+        <nav className={`navbar__links ${mobileOpen ? "is-open" : ""}`} aria-label="Main">
+          {user?.isSeller && (
+            <NavLink to="/dashboard" className="navbar__link">
+              Dashboard
+            </NavLink>
+          )}
+          <NavLink to="/gigs" className="navbar__link">
+            Explore
+          </NavLink>
+          <Link to="/#categories" className="navbar__link">
+            Categories
+          </Link>
+          <Link to="/#practitioners" className="navbar__link">
+            For practitioners
+          </Link>
+          <Link to="/#testimonials" className="navbar__link">
+            Stories
+          </Link>
+
+          {!user && (
+            <div className="navbar__auth">
+              <Link to="/login" className="navbar__link">
+                Sign in
+              </Link>
+              <Link to="/register" className="btn btn-primary btn-sm">
+                Join ZenVie
+              </Link>
             </div>
-          ) : (
+          )}
+        </nav>
+
+        <div className="navbar__actions">
+          {user && (
             <>
-              <RouterLink to="/login" className="link">Sign in</RouterLink>
-              <RouterLink className="link" to="/register">
-                <button>Join</button>
-              </RouterLink>
+              <Link to="/messages" className="navbar__icon" aria-label="Messages" title="Messages">
+                <FaComments />
+              </Link>
+              <div className="navbar__user" ref={menuRef}>
+                <button
+                  type="button"
+                  className="navbar__user-btn"
+                  onClick={() => setMenuOpen((open) => !open)}
+                  aria-expanded={menuOpen}
+                  aria-haspopup="menu"
+                >
+                  <Avatar src={user.img} name={user.username} size={34} />
+                  <span className="navbar__username">{user.username}</span>
+                  <FaChevronDown className="navbar__chevron" />
+                </button>
+
+                {menuOpen && (
+                  <div className="navbar__menu" role="menu">
+                    <div className="navbar__menu-head">
+                      <strong>{user.username}</strong>
+                      <span>{user.isSeller ? "Practitioner" : "Member"}</span>
+                    </div>
+                    {user.isSeller && (
+                      <>
+                        <Link to="/dashboard" role="menuitem">
+                          <FaChartLine /> Dashboard
+                        </Link>
+                        <Link to="/mygigs" role="menuitem">
+                          <FaThList /> My services
+                        </Link>
+                        <Link to="/add" role="menuitem">
+                          <FaPlus /> New service
+                        </Link>
+                      </>
+                    )}
+                    <Link to="/orders" role="menuitem">
+                      <FaShoppingBag /> Orders
+                    </Link>
+                    <Link to="/messages" role="menuitem">
+                      <FaComments /> Messages
+                    </Link>
+                    <button type="button" role="menuitem" onClick={handleLogout}>
+                      <FaSignOutAlt /> Log out
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleDeleteAccount}
+                      className="danger navbar__menu-delete"
+                    >
+                      <FaUserTimes /> Delete account
+                    </button>
+                  </div>
+                )}
+              </div>
             </>
           )}
+
+          <button
+            type="button"
+            className="navbar__burger"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <FaTimes /> : <FaBars />}
+          </button>
         </div>
       </div>
-      {(active || pathname !== "/") && (
-        <>
-          <hr />
-         
-          <hr />
-        </>
-      )}
-    </div>
+    </header>
   );
 }
 

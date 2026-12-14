@@ -1,58 +1,89 @@
 .footer {
-  background-color: #f8f9fa;
-  padding: 20px 0;
-  color: #666;
+  background: #1d2b26;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 64px 0 28px;
+  font-size: 0.92rem;
 
-  .container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 20px;
+  &__top {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
-    hr {
-      border: 0;
-      border-top: 1px solid #ebe9e9;
-      margin: 20px 0;
+    @media (max-width: 860px) {
+      grid-template-columns: 1fr 1fr;
     }
 
-    .bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    @media (max-width: 520px) {
+      grid-template-columns: 1fr;
+    }
+  }
 
-      .left {
-        h2 {
-          font-size: 18px;
-          margin-bottom: 5px;
-          color: #333;
-        }
+  &__brand p {
+    margin: 14px 0 20px;
+    max-width: 320px;
+  }
 
-        span {
-          font-size: 14px;
-          color: #666;
-        }
-      }
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
 
-      .right {
-        display: flex;
-        align-items: center;
-        gap: 20px;
+    svg {
+      color: #9cc3b2;
+    }
+  }
 
-        .social {
-          display: flex;
-          gap: 10px;
+  &__social {
+    display: flex;
+    gap: 10px;
 
-          a {
-            display: inline-block;
-            width: 24px;
-            height: 24px;
+    a {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      transition: background 0.2s;
 
-            img {
-              width: 100%;
-              height: 100%;
-            }
-          }
-        }
+      &:hover {
+        background: var(--accent);
       }
     }
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    h4 {
+      color: #fff;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    a:hover {
+      color: #fff;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 24px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.62);
   }
 }
